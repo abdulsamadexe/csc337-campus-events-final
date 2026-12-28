@@ -18,7 +18,7 @@ async function proxy(
   if (
     req.method !== "GET" &&
     req.headers.get("origin") &&
-    new URL(req.headers.get("origin")!).host !== new URL(req.url).host
+    new URL(req.headers.get("origin")!).host !== new URL(process.env.NEXTAUTH_URL || req.url).host
   )
     return Response.json({ message: "Origin denied" }, { status: 403 });
   const r = await fetch(

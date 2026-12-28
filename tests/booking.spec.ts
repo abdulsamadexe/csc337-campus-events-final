@@ -7,7 +7,7 @@ test("student signs in, reserves a seat, and sees a persistent reservation", asy
   await page.getByLabel("Username").fill("student1");
   await page.getByLabel("Password").fill("pass1234");
   await page.getByRole("button", { name: "Sign in" }).click();
-  await page.getByLabel("Event", { exact: true }).selectOption("1");
+  await page.getByRole("combobox").selectOption("1");
   await page.getByRole("button", { name: "Reserve seat" }).click();
   await expect(
     page
@@ -16,6 +16,7 @@ test("student signs in, reserves a seat, and sees a persistent reservation", asy
   ).toBeVisible();
   await page.reload();
   await expect(page.getByText("Robotics open studio · reserved")).toBeVisible();
+  await page.screenshot({path:"evidence/dashboard.png",fullPage:true});
   await page.goto("/staff");
   await expect(page).toHaveURL(/dashboard/);
 });

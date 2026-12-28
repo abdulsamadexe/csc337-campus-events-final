@@ -8,7 +8,7 @@ Use Node 22 or 24, run `npm ci`, copy `.env.example` to `.env.local`, and set NE
 
 ## Verification
 
-Run `npm run build` then `npm test`. Playwright uses an isolated database and production server on port 3137. Install Chrome or set PW_CHANNEL to msedge for Edge. Test output and correlation logs belong in evidence/.
+Run `npm run build` then `npm test`. Playwright uses an isolated database and production server on port 3137. The browser suite uses Edge on Windows and Chrome elsewhere. PW_CHANNEL overrides this choice. Test output and correlation logs belong in evidence/.
 
 ## Vercel
 

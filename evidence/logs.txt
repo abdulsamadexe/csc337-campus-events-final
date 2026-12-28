@@ -1,0 +1,2 @@
+{"level":30,"time":1798473745525,"pid":7300,"hostname":"DESKTOP-LRK6K2L","correlationId":"exam-FA23-BCS-005","path":"ping","method":"GET","msg":"request received"}
+{"level":30,"time":1798473745592,"pid":7300,"hostname":"DESKTOP-LRK6K2L","correlationId":"exam-FA23-BCS-005","path":"ping","method":"GET","status":200,"msg":"request completed"}

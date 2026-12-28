@@ -29,14 +29,14 @@ test("loading, retry, optimistic reservation and rollback on conflict", async ({
     await gate;
     await route.fulfill({ status: 409, json: { message: "No seats left" } });
   });
-  await page.getByLabel("Event", { exact: true }).selectOption("2");
+  await page.getByRole("combobox").selectOption("2");
   await page.getByRole("button", { name: "Reserve seat" }).click();
   try {
     await expect(page.getByText("Astronomy night · Saving…")).toBeVisible();
   } finally {
     release();
   }
-  await expect(page.getByRole("alert")).toHaveText("No seats left");
+  await expect(page.locator("form").getByRole("alert")).toHaveText("No seats left");
   await expect(page.getByText("No reservations yet.")).toBeVisible();
 });
 test("staff can sign in and see the reservation desk", async ({ page }) => {
