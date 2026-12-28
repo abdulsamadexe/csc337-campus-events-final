@@ -1,0 +1,2 @@
+PASS: sold-out booking returned 409, displayed No seats left, and preserved the reservation count.
+PASS: staff confirmed the student reservation and the new status persisted on reload.

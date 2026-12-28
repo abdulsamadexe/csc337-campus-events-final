@@ -1,0 +1,2 @@
+{"level":30,"time":1798474818502,"pid":7,"hostname":"169.254.70.53","correlationId":"exam-FA23-BCS-005","path":"ping","method":"GET","status":200,"msg":"request completed"}
+{"level":30,"time":1798474818238,"pid":7,"hostname":"169.254.70.53","correlationId":"exam-FA23-BCS-005","path":"ping","method":"GET","msg":"request received"}

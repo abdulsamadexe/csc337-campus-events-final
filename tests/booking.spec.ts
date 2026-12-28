@@ -7,6 +7,7 @@ test("student signs in, reserves a seat, and sees a persistent reservation", asy
   await page.getByLabel("Username").fill("student1");
   await page.getByLabel("Password").fill("pass1234");
   await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page.getByRole("button", { name: "Reserve seat" })).toBeEnabled();
   await page.getByRole("combobox").selectOption("1");
   await page.getByRole("button", { name: "Reserve seat" }).click();
   await expect(

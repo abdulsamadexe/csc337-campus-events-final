@@ -1,0 +1,41 @@
+
+Running 4 tests using 1 worker
+
+(node:16376) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\booking.spec.ts:2:1 › student signs in, reserves a seat, and sees a persistent reservation (24.7s)
+(node:14720) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 tests\booking.spec.ts:23:1 › catalogue, identity, capacity and forward-only workflow (19.2s)
+  ok 3 tests\dashboard.spec.ts:2:1 › loading, retry, optimistic reservation and rollback on conflict (15.4s)
+  ok 4 tests\dashboard.spec.ts:42:1 › staff can sign in and see the reservation desk (4.6s)
+
+
+  1) tests\booking.spec.ts:2:1 › student signs in, reserves a seat, and sees a persistent reservation 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('listitem').filter({ hasText: 'Robotics open studio · reserved' })
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('listitem').filter({ hasText: 'Robotics open studio · reserved' }) with timeout 15000ms
+      - waiting for getByRole('listitem').filter({ hasText: 'Robotics open studio · reserved' })
+
+
+      14 |       .getByRole("listitem")
+      15 |       .filter({ hasText: "Robotics open studio · reserved" }),
+    > 16 |   ).toBeVisible();
+         |     ^
+      17 |   await page.reload();
+      18 |   await expect(page.getByText("Robotics open studio · reserved")).toBeVisible();
+      19 |   await page.screenshot({path:"evidence/dashboard.png",fullPage:true});
+        at E:\UNIVERSITY\semester 7\web\campus-events\tests\booking.spec.ts:16:5
+
+    Error Context: test-results\live-results\booking-student-signs-in-r-5978d-es-a-persistent-reservation\error-context.md
+
+  1 failed
+    tests\booking.spec.ts:2:1 › student signs in, reserves a seat, and sees a persistent reservation 
+  3 passed (1.2m)
