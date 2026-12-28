@@ -1,0 +1,7 @@
+*.db*
+evidence
+test-results
+playwright-report
+.env*
+*.tsbuildinfo
+
